@@ -1,0 +1,18 @@
+{
+  "name": "FlowSnap — Local Video Screenshot & Frame Extractor",
+  "short_name": "FlowSnap",
+  "description": "100% offline in-browser video frame extractor and screenshot deduplicator. Videos never leave your device.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F2",
+  "theme_color": "#1B4B4E",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
