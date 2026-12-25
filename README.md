@@ -15,7 +15,7 @@ FrameSnip is a **zero-upload, single-page local web app (PWA)** that batch-extra
 
 | Feature | Description |
 | :--- | :--- |
-| **100% Local & Offline** | All decoding, dHash / pixel-diff deduplication, image encoding, and ZIP STORE packaging run in browser memory. Zero backend, zero CDNs, zero tracking. |
+| **100% Local Video Processing** | Videos and images are processed 100% locally in your browser and never uploaded to any server. Optional anonymous GA4 usage events (no filenames, no video content, disabled by default when `GA_MEASUREMENT_ID` is empty) help improve the product. |
 | **PWA Installable** | Includes `manifest.json` and same-origin `sw.js` so users can visit once online and use FrameSnip completely offline thereafter. |
 | **3 Extraction Modes** | **Smart Dedupe** (keyframe change detection), **Fixed FPS** (interval sequence extraction), and **First & Last Frame**. |
 | **3 Output Formats** | Full-resolution lossless **PNG**, compact **JPG**, and **WebP** with zero watermarks. |
@@ -44,6 +44,7 @@ Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
 
 - [Product Specification (PRD)](./docs/PRODUCT_SPEC.md)
 - [Technical Architecture & Algorithms](./docs/ARCHITECTURE.md)
+- [Privacy Policy (Bilingual)](./privacy.html)
 - [Security Policy & Guarantees](./SECURITY.md)
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Changelog](./CHANGELOG.md)
@@ -57,7 +58,7 @@ Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
   - To enable: in GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 - **Cloudflare Pages / Netlify**: Simply connect the repo with no build command and output directory `/`; [`_headers`](./_headers) automatically applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, and full HTTP CSP (`frame-ancestors 'none'`).
 
-Live GitHub Pages URL: `https://terryywt.github.io/flowsnap/` (English: `https://terryywt.github.io/flowsnap/en.html`). To switch domains later, edit `SITE_URL` in [`scripts/build.mjs`](./scripts/build.mjs), run `node scripts/build.mjs`, and update `sitemap.xml` / `robots.txt`.
+Live GitHub Pages URL: `https://terryywt.github.io/framesnip/` (English: `https://terryywt.github.io/framesnip/en.html`). To switch domains or enable anonymous GA4 events later, edit `SITE_URL` / `GA_MEASUREMENT_ID` in [`scripts/build.mjs`](./scripts/build.mjs) and run `node scripts/build.mjs`.
 
 ## License
 

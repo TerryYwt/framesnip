@@ -43,11 +43,11 @@ flowchart LR
 
 - **Page CSP (`<meta http-equiv="Content-Security-Policy">`)**:
   - `default-src 'none'`
-  - `script-src 'self' 'unsafe-inline'`
+  - `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com`
   - `style-src 'unsafe-inline'`
-  - `img-src 'self' blob: data:`
+  - `img-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com`
   - `media-src blob:`
-  - `connect-src 'none'` (blocks `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon` from page scripts)
+  - `connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com` (minimal-privilege allowlist for optional anonymous GA4 events only; no backend upload endpoints)
   - `worker-src 'self'`, `manifest-src 'self'`
   - `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `frame-src 'none'`
 - **HTTP Headers (`_headers`)**: Adds `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, and `frame-ancestors 'none'` for hosts such as Cloudflare Pages and Netlify.

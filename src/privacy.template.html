@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none';" />
+<meta name="referrer" content="no-referrer" />
+<title>FrameSnip Privacy Policy / 私隱政策</title>
+<meta name="description" content="FrameSnip privacy policy: 100% local in-browser video processing with zero video uploads, plus optional anonymous GA4 feature usage events (no filenames, no PII)." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="{{CANONICAL_URL}}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="FrameSnip" />
+<meta property="og:url" content="{{CANONICAL_URL}}" />
+<meta property="og:title" content="FrameSnip — Privacy Policy / 私隱政策" />
+<meta property="og:image" content="{{OG_IMAGE_URL}}" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4B4E'/%3E%3Crect x='6' y='8' width='8' height='16' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='18' y='8' width='8' height='16' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M14 16h4' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #F7F5F2;
+    --surface: #FFFFFF;
+    --border: #E5E0D8;
+    --primary: #1B4B4E;
+    --primary-soft: #E7F0F0;
+    --success: #1E6B50;
+    --success-soft: #E5F3ED;
+    --text: #1D2323;
+    --text-secondary: #5B6666;
+    --text-muted: #848E8E;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    font-size: 14.5px;
+  }
+  header {
+    background: rgba(247, 245, 242, 0.94);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .nav-links a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .nav-links a:hover { text-decoration: underline; }
+  main {
+    max-width: 860px;
+    margin: 28px auto 60px;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
+  h2 { margin: 18px 0 8px; font-size: 16px; color: var(--primary); }
+  p, li { color: var(--text-secondary); }
+  ul { padding-left: 20px; margin: 8px 0; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .meta { font-size: 12.5px; color: var(--text-muted); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { color: var(--text); font-weight: 700; background: #FAF9F6; }
+  footer {
+    max-width: 860px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./index.html">FrameSnip</a>
+      <nav class="nav-links" aria-label="Language navigation">
+        <a href="./index.html">繁體中文版</a>
+        <a href="./en.html">English App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <div class="badge">100% Local Video Processing · Zero Uploads</div>
+      <h1>私隱政策（繁體中文）</h1>
+      <p class="meta">最後更新日期：2026-12-25</p>
+
+      <h2>1. 影片與圖片 100% 本地處理承諾</h2>
+      <p>影片與圖片 100% 在瀏覽器本地處理、絕不上傳伺服器。所有影片解碼、dHash / 像素差異去重、PNG / JPG / WebP 截圖與 ZIP 打包均完全於你裝置的瀏覽器記憶體內執行。關閉頁面或點擊「清空所有資料與記憶體」後，所有暫存會即時釋放。</p>
+
+      <h2>2. 匿名使用統計事件（Google Analytics 4）</h2>
+      <p>我們僅使用可選的匿名使用事件統計（GA4）以改善產品體驗，<strong>絕不記錄任何檔名、影片內容、檔案路徑、畫面截圖或個人識別資料（PII）</strong>。若未設定 <code>GA_MEASUREMENT_ID</code> 或處於離線狀態，系統完全不會發送任何統計請求。</p>
+      <table>
+        <thead>
+          <tr><th>事件名稱</th><th>送出欄位（匿名）</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>video_queued</code></td><td><code>file_ext</code>, <code>batch_count</code></td><td>了解常用影片格式與批次數量</td></tr>
+          <tr><td><code>extract_started</code></td><td><code>mode</code>, <code>output_format</code></td><td>了解熱門擷取模式與輸出格式</td></tr>
+          <tr><td><code>extract_completed</code></td><td><code>mode</code>, <code>output_format</code>, <code>frame_count_bucket</code></td><td>確認拆幀流程完成率</td></tr>
+          <tr><td><code>export_single</code></td><td><code>output_format</code></td><td>了解單張下載使用情況</td></tr>
+          <tr><td><code>export_zip</code></td><td><code>frame_count_bucket</code></td><td>了解單片 ZIP 匯出情況</td></tr>
+          <tr><td><code>export_folder</code></td><td><code>file_count</code></td><td>了解批次資料夾寫入使用情況</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3. 如何停用統計</h2>
+      <ul>
+        <li>使用任何瀏覽器內建的追蹤防護、uBlock Origin / AdBlock 或「請勿追蹤」擴充功能封鎖 <code>googletagmanager.com</code>。</li>
+        <li>將網站於瀏覽器載入後斷網使用，或下載單檔離線版於本機開啟——影片截圖功能 100% 不受影響。</li>
+      </ul>
+
+      <h2>4. 未來廣告政策說明</h2>
+      <p>FrameSnip 目前<strong>不包含任何第三方廣告或 AdSense 程式碼</strong>。若未來決定加入廣告以支持營運成本，我們將提前更新本私隱政策並於頁內清楚標示。</p>
+    </article>
+
+    <article class="card" lang="en">
+      <div class="badge">100% Local Video Processing · Zero Uploads</div>
+      <h1>Privacy Policy (English)</h1>
+      <p class="meta">Last updated: 2026-12-25</p>
+
+      <h2>1. 100% Local In-Browser Video Processing</h2>
+      <p>Videos and images are processed 100% locally in your browser and never uploaded to any server. Decoding, dHash / pixel-diff deduplication, PNG / JPG / WebP encoding, and ZIP archive creation happen strictly in local browser memory. Closing the tab or clicking "Clear All Data &amp; RAM" immediately frees all temporary buffers.</p>
+
+      <h2>2. Anonymous Feature Usage Events (GA4)</h2>
+      <p>FrameSnip may use optional anonymous GA4 usage events to improve product quality. <strong>We never collect filenames, file paths, video content, screenshots, or any personally identifiable information (PII).</strong> When <code>GA_MEASUREMENT_ID</code> is unset or you are offline, no GA4 event requests are sent.</p>
+      <ul>
+        <li><code>video_queued</code> — <code>file_ext</code>, <code>batch_count</code></li>
+        <li><code>extract_started</code> — <code>mode</code>, <code>output_format</code></li>
+        <li><code>extract_completed</code> — <code>mode</code>, <code>output_format</code>, <code>frame_count_bucket</code></li>
+        <li><code>export_single</code> — <code>output_format</code></li>
+        <li><code>export_zip</code> — <code>frame_count_bucket</code></li>
+        <li><code>export_folder</code> — <code>file_count</code></li>
+      </ul>
+
+      <h2>3. Opting Out</h2>
+      <ul>
+        <li>Block <code>googletagmanager.com</code> using your browser's built-in tracking protection or any ad/tracker blocker.</li>
+        <li>Use FrameSnip completely offline after loading it once (PWA) — core extraction and export work with zero internet access.</li>
+      </ul>
+
+      <h2>4. Future Advertising</h2>
+      <p>FrameSnip currently serves <strong>no ads and no AdSense code</strong>. If advertising is introduced in the future to sustain hosting/maintenance, this Privacy Policy will be updated in advance with clear notice.</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>© 2026 FrameSnip</span>
+    <span><a href="./index.html">返回繁中版</a> · <a href="./en.html">Back to English App</a></span>
+  </footer>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com; media-src blob:; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';" />
 <meta name="referrer" content="no-referrer" />
 <link rel="manifest" href="./manifest.json" />
 <title>FrameSnip — Free Offline Video Frame Extractor (No Upload)</title>
@@ -11,10 +11,10 @@
 <meta name="keywords" content="video frame extractor, frame extractor from video, extract frames from video, mp4 to png, video to frames, video to png, offline video frame extractor, smart dedupe, batch zip export, FrameSnip" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#1B4B4E" />
-<link rel="canonical" href="https://terryywt.github.io/flowsnap/en.html" />
-<link rel="alternate" hreflang="zh-Hant" href="https://terryywt.github.io/flowsnap/" />
-<link rel="alternate" hreflang="en" href="https://terryywt.github.io/flowsnap/en.html" />
-<link rel="alternate" hreflang="x-default" href="https://terryywt.github.io/flowsnap/en.html" />
+<link rel="canonical" href="https://terryywt.github.io/framesnip/en.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://terryywt.github.io/framesnip/" />
+<link rel="alternate" hreflang="en" href="https://terryywt.github.io/framesnip/en.html" />
+<link rel="alternate" hreflang="x-default" href="https://terryywt.github.io/framesnip/en.html" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4B4E'/%3E%3Crect x='6' y='8' width='8' height='16' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='18' y='8' width='8' height='16' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M14 16h4' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
 
 <!-- Open Graph / Social Share Metadata -->
@@ -23,18 +23,19 @@
 <meta property="og:locale:alternate" content="zh_TW" />
 <meta property="og:locale:alternate" content="zh_HK" />
 <meta property="og:site_name" content="FrameSnip" />
-<meta property="og:url" content="https://terryywt.github.io/flowsnap/en.html" />
+<meta property="og:url" content="https://terryywt.github.io/framesnip/en.html" />
 <meta property="og:title" content="FrameSnip — Free Offline Video Frame Extractor (No Upload)" />
 <meta property="og:description" content="Extract unique frames from MP4, iPhone MOV &amp; WebM 100% locally in your browser. Zero uploads, lossless PNG/JPG/WebP, Smart Dedupe &amp; batch ZIP export." />
-<meta property="og:image" content="https://terryywt.github.io/flowsnap/og-preview.png" />
+<meta property="og:image" content="https://terryywt.github.io/framesnip/og-preview.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="FrameSnip — Free Offline Video Frame Extractor (No Upload)" />
 <meta name="twitter:description" content="Extract unique frames from MP4, iPhone MOV &amp; WebM 100% locally in your browser. Zero uploads, lossless PNG/JPG/WebP, Smart Dedupe &amp; batch ZIP export." />
-<meta name="twitter:image" content="https://terryywt.github.io/flowsnap/og-preview.png" />
+<meta name="twitter:image" content="https://terryywt.github.io/framesnip/og-preview.png" />
 
 <!-- Structured Data (JSON-LD): WebApplication + HowTo + FAQPage -->
+<!-- GA4 disabled (set GA_MEASUREMENT_ID in scripts/build.mjs to enable anonymous usage events) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,7 +71,7 @@
         "Instant single-frame download plus per-video ZIP archives with sequential numbering and offline overview.html",
         "Full-resolution lightbox preview and one-click removal of sensitive or unwanted frames"
       ],
-      "url": "https://terryywt.github.io/flowsnap/en.html"
+      "url": "https://terryywt.github.io/framesnip/en.html"
     },
     {
       "@type": "HowTo",
@@ -2234,7 +2235,7 @@
         <article class="seo-card">
           <span class="seo-card-badge">100% Local &amp; Private</span>
           <h3>Zero Server Uploads &amp; No File Size Caps</h3>
-          <p>Everything executes in browser memory—even offline with no internet connection. Inspect extracted frames in the full-res lightbox and permanently remove sensitive screens before exporting.</p>
+          <p>Videos and images are processed 100% locally in your browser and never uploaded to any server—even offline. Only optional anonymous GA4 usage events may be collected (no filenames or video content). Inspect extracted frames in the full-res lightbox and permanently remove sensitive screens before exporting.</p>
         </article>
         <article class="seo-card">
           <span class="seo-card-badge">RAM-Safe Batch Queue</span>
@@ -2345,7 +2346,7 @@
 
   <footer class="app-footer">
     <span>FrameSnip — Free Online Video Frame Extractor &amp; MP4 to PNG Converter (MP4 / MOV / WebM · Lossless PNG, JPG, WebP · Pure JS ZIP)</span>
-    <span>100% Local Offline · Zero Uploads · <a href="./index.html" style="color:var(--primary);font-weight:600;text-decoration:none;">繁體中文版（線上影片截圖）</a></span>
+    <span>100% Local Offline · Zero Uploads · <a href="./privacy.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Privacy Policy</a> · <a href="./index.html" style="color:var(--primary);font-weight:600;text-decoration:none;">繁體中文版</a></span>
   </footer>
 
   <!-- Lightbox Modal -->
@@ -2579,6 +2580,28 @@
       el.style.transition = 'opacity 0.25s ease';
       setTimeout(() => el.remove(), 260);
     }, duration);
+  }
+
+
+  // =========================================================================
+  // 2B. ANONYMOUS GA4 EVENT HELPER (ZERO PII — safe no-op if disabled/offline)
+  // =========================================================================
+  function frameCountBucket(n) {
+    if (!n || n <= 0) return '0';
+    if (n <= 5) return '1-5';
+    if (n <= 20) return '6-20';
+    if (n <= 50) return '21-50';
+    return '51+';
+  }
+
+  function trackEvent(eventName, params = {}) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+    } catch (_) {
+      // Never break extraction or export if analytics is blocked or offline
+    }
   }
 
   function getGlobalSettings() {
@@ -2896,6 +2919,11 @@
         settings: { ...globalCfg }
       });
       added++;
+      const extMatch = String(file.name || '').toLowerCase().match(/\.([a-z0-9]+)$/);
+      trackEvent('video_queued', {
+        file_ext: extMatch ? extMatch[1] : 'unknown',
+        batch_count: valid.length
+      });
     }
 
     if (added > 0) {
@@ -3098,6 +3126,10 @@
     renderQueue();
 
     const cfg = videoItem.settings;
+    trackEvent('extract_started', {
+      mode: cfg.mode || 'dedupe',
+      output_format: cfg.format || 'png'
+    });
     const effectiveDhash = cfg.dhashThreshold + (cfg.ignoreTimer ? 6 : 0);
     const effectiveMeanDiff = cfg.meanDiffThreshold + (cfg.ignoreTimer ? 6 : 0);
     const motionDhash = Math.max(7, Math.round(effectiveDhash * 0.72));
@@ -3274,6 +3306,11 @@
 
       videoItem.status = 'done';
       videoItem.progress = 100;
+      trackEvent('extract_completed', {
+        mode: cfg.mode || 'dedupe',
+        output_format: cfg.format || 'png',
+        frame_count_bucket: frameCountBucket(videoItem.frames.length)
+      });
     } catch (err) {
       if (state.cancelRequested) {
         videoItem.status = 'waiting';
@@ -3568,6 +3605,7 @@
     const url = URL.createObjectURL(frame.imageBlob);
     triggerBrowserDownloadUrl(url, fname);
     setTimeout(() => URL.revokeObjectURL(url), 15000);
+    trackEvent('export_single', { output_format: ext });
     showToast(`Downloading frame: ${fname}`, 'success', 3000);
   }
 
@@ -3603,6 +3641,7 @@
       const zipName = `${getBaseName(video.name)}_KeyScreens.zip`;
       const blobUrl = registerGeneratedZip({ videoId: video.id, zipName, blob, count });
       triggerBrowserDownloadUrl(blobUrl, zipName);
+      trackEvent('export_zip', { frame_count_bucket: frameCountBucket(count) });
       showToast(`Started download: ${zipName} (check Downloads folder, or click the green link above)`, 'success', 5500);
     } catch (err) {
       showToast(err.message || 'ZIP packaging failed', 'error');
@@ -3659,6 +3698,7 @@
             });
             written++;
           }
+          trackEvent('export_folder', { file_count: written });
           showToast(`Saved ${written} ZIP archive${written > 1 ? 's' : ''} directly to "${dirHandle.name || 'Selected Folder'}".`, 'success', 5500);
           return;
         }
@@ -3674,6 +3714,7 @@
         const { blob, count } = await buildVideoZip(video);
         const blobUrl = registerGeneratedZip({ videoId: video.id, zipName, blob, count });
         triggerBrowserDownloadUrl(blobUrl, zipName);
+      trackEvent('export_zip', { frame_count_bucket: frameCountBucket(count) });
         if (i < readyVideos.length - 1) {
           await sleep(650);
         }

@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   './',
   './index.html',
   './en.html',
+  './privacy.html',
   './manifest.json',
   './icon.svg',
   './og-preview.png'

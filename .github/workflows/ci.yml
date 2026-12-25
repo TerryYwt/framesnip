@@ -31,7 +31,7 @@ jobs:
       - name: Verify reproducible build (zero dependencies)
         run: |
           node scripts/build.mjs
-          git diff --exit-code index.html en.html
+          git diff --exit-code index.html en.html privacy.html sitemap.xml robots.txt
 
       - name: Validate manifest.json and sitemap.xml
         run: |
@@ -75,8 +75,11 @@ jobs:
               "https://schema.org",
               "http://www.w3.org/2000/svg",
               "http://www.sitemaps.org/schemas/sitemap/0.9",
+              "https://www.googletagmanager.com",
+              "https://*.google-analytics.com",
+              "https://*.analytics.google.com",
           }
-          ALLOWED_SITE_PREFIX = "https://terryywt.github.io/flowsnap/"
+          ALLOWED_SITE_PREFIX = "https://terryywt.github.io/framesnip/"
 
           for fpath in sorted(Path(".").rglob("*")):
               if any(p in {".git", ".github"} for p in fpath.parts) or not fpath.is_file():
@@ -99,7 +102,7 @@ jobs:
               unexpected = [u for u in urls if u not in ALLOWED_URLS and not u.startswith(ALLOWED_SITE_PREFIX)]
               assert not unexpected, f"Unexpected external URLs in {fname}: {unexpected}"
               assert 'http-equiv="Content-Security-Policy"' in html, f"Missing CSP in {fname}"
-              assert "connect-src 'none'" in html, f"CSP missing connect-src 'none' in {fname}"
+              assert "form-action 'none'" in html and "object-src 'none'" in html and "base-uri 'none'" in html, f"Weak CSP in {fname}"
               assert 'name="referrer" content="no-referrer"' in html, f"Missing no-referrer in {fname}"
               assert 'rel="canonical"' in html, f"Missing canonical in {fname}"
               assert 'property="og:url"' in html, f"Missing og:url in {fname}"
@@ -112,7 +115,12 @@ jobs:
               assert {x["@type"] for x in ld["@graph"]} == {"WebApplication", "HowTo", "FAQPage"}
               main_body = html.split("<script>\n(() => {")[0]
               assert len(re.findall(r"<h1\b", main_body)) == 1, f"Expected single <h1> in {fname}"
+              for bad_claim in ("零追蹤", "zero analytics", "no analytics"):
+                  assert bad_claim.lower() not in html.lower(), f"Contradicting claim '{bad_claim}' in {fname}"
               print(f"[PASS] {fname}: CSP, offline, SEO, branding & JSON-LD OK")
+
+          assert Path("privacy.html").exists(), "Missing privacy.html"
+          assert "privacy.html" in Path("sitemap.xml").read_text(encoding="utf-8")
 
           print("[PASS] Zero secrets, zero dangerous sinks across repo")
           PY

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com; media-src blob:; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';" />
 <meta name="referrer" content="no-referrer" />
 <link rel="manifest" href="./manifest.json" />
 <title>{{META_TITLE}}</title>
@@ -35,6 +35,7 @@
 <meta name="twitter:image" content="{{OG_IMAGE_URL}}" />
 
 <!-- Structured Data (JSON-LD): WebApplication + HowTo + FAQPage -->
+{{GA_SCRIPT}}
 <script type="application/ld+json">
 {{JSON_LD}}
 </script>
