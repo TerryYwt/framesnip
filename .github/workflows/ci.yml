@@ -130,6 +130,11 @@ jobs:
           assert Path("privacy.html").exists(), "Missing privacy.html"
           assert "privacy.html" in Path("sitemap.xml").read_text(encoding="utf-8")
 
+          # Prevent dead en.html links from reappearing
+          for target in ("index.html", "zh/index.html", "privacy.html", "manifest.json", "sw.js", "sitemap.xml", "robots.txt", "src/template.html", "src/privacy.template.html", "src/i18n.en.json", "src/i18n.zh-Hant.json"):
+              assert "en.html" not in Path(target).read_text(encoding="utf-8"), f"Dead link en.html found in {target}"
+          print("[PASS] Zero dead en.html links across app, PWA & src")
+
           print("[PASS] Zero secrets, zero dangerous sinks across repo")
           PY
 
