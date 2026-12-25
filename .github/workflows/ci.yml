@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Offline App, Security & ZIP Integrity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate manifest.json and sitemap.xml
+        run: |
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          manifest = json.load(open("manifest.json", encoding="utf-8"))
+          assert manifest["short_name"] == "FlowSnap"
+          assert manifest["start_url"] == "./index.html"
+          ET.parse("sitemap.xml")
+          print("[PASS] manifest.json and sitemap.xml are valid")
+          PY
+
+      - name: Security, Offline, SEO & JSON-LD checks
+        run: |
+          python3 - <<'PY'
+          import json, re, os
+          from pathlib import Path
+
+          SECRET_PATTERNS = [
+              ("AWS Key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+              ("GitHub Token", re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{30,}\b")),
+              ("Secret Key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
+              ("Google API Key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
+              ("Private Key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
+          ]
+          DANGEROUS_SINKS = [
+              ("eval()", re.compile(r"\beval\s*\(")),
+              ("new Function()", re.compile(r"\bnew\s+Function\s*\(")),
+              ("document.write()", re.compile(r"\bdocument\.write(?:ln)?\s*\(")),
+              ("outerHTML", re.compile(r"\.outerHTML\s*=")),
+              ("insertAdjacentHTML", re.compile(r"\.insertAdjacentHTML\s*\(")),
+              ("javascript: URI", re.compile(r"javascript\s*:", re.I)),
+          ]
+          ALLOWED_URLS = {
+              "https://schema.org",
+              "http://www.w3.org/2000/svg",
+              "http://www.sitemaps.org/schemas/sitemap/0.9",
+          }
+
+          for fpath in sorted(Path(".").rglob("*")):
+              if any(p in {".git", ".github"} for p in fpath.parts) or not fpath.is_file():
+                  continue
+              if fpath.suffix.lower() not in {".html", ".js", ".json", ".css", ".xml", ".md"}:
+                  continue
+              txt = fpath.read_text(encoding="utf-8")
+              for label, pat in SECRET_PATTERNS:
+                  assert not pat.search(txt), f"Secret ({label}) detected in {fpath}"
+              if fpath.suffix.lower() in {".html", ".js"}:
+                  for label, pat in DANGEROUS_SINKS:
+                      for m in pat.finditer(txt):
+                          ln = txt.count("\n", 0, m.start()) + 1
+                          line = txt.splitlines()[ln - 1].strip()
+                          assert line.startswith("//"), f"Dangerous sink {label} in {fpath}:{ln}"
+
+          for fname in ("index.html", "en.html"):
+              html = Path(fname).read_text(encoding="utf-8")
+              urls = re.findall(r'https?://[^\s"\'<>\\)]+', html, re.I)
+              unexpected = [u for u in urls if u not in ALLOWED_URLS]
+              assert not unexpected, f"Unexpected external URLs in {fname}: {unexpected}"
+              assert 'http-equiv="Content-Security-Policy"' in html, f"Missing CSP in {fname}"
+              assert "connect-src 'none'" in html, f"CSP missing connect-src 'none' in {fname}"
+              assert 'name="referrer" content="no-referrer"' in html, f"Missing no-referrer in {fname}"
+              assert 'hreflang="zh-Hant"' in html and 'hreflang="en"' in html, f"Missing hreflang in {fname}"
+              ld_m = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
+              assert ld_m, f"Missing JSON-LD in {fname}"
+              ld = json.loads(ld_m.group(1))
+              assert {x["@type"] for x in ld["@graph"]} == {"WebApplication", "HowTo", "FAQPage"}
+              main_body = html.split("<script>\n(() => {")[0]
+              assert len(re.findall(r"<h1\b", main_body)) == 1, f"Expected single <h1> in {fname}"
+              print(f"[PASS] {fname}: CSP, offline, SEO & JSON-LD OK")
+
+          print("[PASS] Zero secrets, zero dangerous sinks across repo")
+          PY
+
+      - name: Validate JS syntax (index.html, en.html, sw.js)
+        run: |
+          node --check sw.js
+          node - <<'JS'
+          const fs = require('fs');
+          for (const file of ['index.html', 'en.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const m = html.match(/<script>\s*(\(\(\) => \{[\s\S]*)\s*<\/script>\s*<\/body>/);
+            if (!m) throw new Error(`Main script block not found in ${file}`);
+            new Function(m[1]);
+            console.log(`[PASS] ${file} JS syntax valid`);
+          }
+          JS
+
+      - name: Test pure JS ZIP STORE builder & CRC-32 integrity
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          for (const file of ['index.html', 'en.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const zipMatch = html.match(/(const CRC32_TABLE =[\s\S]*?return new Blob\(parts, \{ type: 'application\/zip' \}\);\s*\})/);
+            if (!zipMatch) throw new Error(`ZIP builder not found in ${file}`);
+            const fn = new Function(zipMatch[1] + '\nreturn { createZipStoreBlob };');
+            const { createZipStoreBlob } = fn();
+            (async () => {
+              const blob = createZipStoreBlob([
+                { name: '01_00m00s.png', data: new Uint8Array([137,80,78,71,13,10,26,10]) },
+                { name: '../evil\\path.jpg', data: new Uint8Array([255,216,255,224]) },
+                { name: 'overview.html', data: new TextEncoder().encode('<!DOCTYPE html><html><body>OK</body></html>') },
+              ]);
+              const buf = Buffer.from(await blob.arrayBuffer());
+              fs.writeFileSync(`/tmp/test_${file}.zip`, buf);
+              console.log(`[PASS] Generated /tmp/test_${file}.zip (${buf.length} bytes)`);
+            })().catch((err) => { console.error(err); process.exit(1); });
+          }
+          JS
+          python3 - <<'PY'
+          import zipfile
+          for fname in ("index.html", "en.html"):
+              p = f"/tmp/test_{fname}.zip"
+              with zipfile.ZipFile(p, "r") as zf:
+                  assert zf.testzip() is None, f"CRC mismatch in {p}"
+                  names = zf.namelist()
+                  assert all(".." not in n and "/" not in n and "\\" not in n for n in names), f"Unsafe ZIP path: {names}"
+                  print(f"[PASS] {fname} ZIP STORE CRC & path-traversal sanitization OK: {names}")
+          PY

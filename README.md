@@ -1,37 +1,64 @@
 # FlowSnap — 100% Offline Video Frame Extractor & Screenshot Deduplicator
 
-FlowSnap is a zero-upload, single-page local web app (with PWA offline support) that batch-extracts screenshots and deduplicated keyframes from MP4, MOV, and WebM videos directly inside your browser.
+[![CI](https://github.com/TerryYwt/flowsnap/actions/workflows/ci.yml/badge.svg)](https://github.com/TerryYwt/flowsnap/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/TerryYwt/flowsnap/actions/workflows/pages.yml/badge.svg)](https://github.com/TerryYwt/flowsnap/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1B4B4E.svg)](./LICENSE)
 
-- **繁體中文版**: `index.html`
-- **English version**: `en.html`
+FlowSnap is a **zero-upload, single-page local web app (PWA)** that batch-extracts screenshots and deduplicated keyframes from MP4, MOV, and WebM videos directly inside your browser.
 
-## Features
+- **繁體中文版（線上影片截圖／影片轉圖片）**: [`index.html`](./index.html)
+- **English Version (Video Frame Extractor / MP4 to PNG)**: [`en.html`](./en.html)
 
-- **100% Local & Offline**: All decoding, dHash / pixel-diff deduplication, image encoding, and ZIP STORE packaging run in browser memory. Zero backend, zero CDNs, zero analytics.
-- **PWA Installable**: Includes `manifest.json` and `sw.js` so users can visit once online and continue using FlowSnap completely offline (or install it to desktop/home screen).
-- **RAM-Safe Batch Queue**: Processes multiple videos or entire folders sequentially, immediately revoking Blob URLs and zeroing temporary canvases after each video.
-- **3 Extraction Modes**: Smart Dedupe, Fixed FPS (interval extraction), and First & Last Frame.
-- **3 Output Formats**: Lossless PNG, JPG, and WebP (single-frame download + per-video ZIP archive with offline `overview.html` timeline).
-- **Edge Noise Cropping & Timer Debounce**: Optionally ignore top 6% status bar and bottom 3% home indicator during comparison, skip transition blur frames, and reduce countdown-timer duplicates.
-- **Privacy Review UI**: Full-resolution lightbox preview with keyboard shortcuts (`←` / `→` / `Space` / `Del` / `Esc`) to permanently delete sensitive frames before exporting.
+---
 
-## Security Hardening
+## Key Features
 
-- **Strict Content-Security-Policy (CSP)**: `connect-src 'none'`, `form-action 'none'`, `object-src 'none'`, `base-uri 'none'`, `frame-src 'none'`, preventing outbound uploads directly at the browser engine level.
-- **Referrer Policy**: `no-referrer`.
-- **Cloudflare Pages / Netlify Headers**: `_headers` adds `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`, and `frame-ancestors 'none'`.
-- **Exported `overview.html` Isolation**: Generated offline timeline reports also include a strict CSP meta tag and HTML-escaped metadata.
-- **Same-Origin Service Worker**: `sw.js` only caches same-origin `GET` requests for the static app shell.
+| Feature | Description |
+| :--- | :--- |
+| **100% Local & Offline** | All decoding, dHash / pixel-diff deduplication, image encoding, and ZIP STORE packaging run in browser memory. Zero backend, zero CDNs, zero tracking. |
+| **PWA Installable** | Includes `manifest.json` and same-origin `sw.js` so users can visit once online and use FlowSnap completely offline thereafter. |
+| **3 Extraction Modes** | **Smart Dedupe** (keyframe change detection), **Fixed FPS** (interval sequence extraction), and **First & Last Frame**. |
+| **3 Output Formats** | Full-resolution lossless **PNG**, compact **JPG**, and **WebP** with zero watermarks. |
+| **RAM-Safe Batch Queue** | Processes multiple videos or entire folders sequentially, immediately revoking Blob URLs and zeroing temporary canvases after each video. |
+| **Mobile-Ready Filtering** | Optional top 6% / bottom 3% edge cropping (status bar & home indicator), transition-blur skipping, and countdown-timer debounce. |
+| **Review & Export** | Full-resolution lightbox preview (`←` / `→` / `Space` / `Del` / `Esc`), single-frame instant download, per-video ZIP archive with offline `overview.html`, and Chrome/Edge direct folder write via File System Access API. |
 
-## Deploying to GitHub Pages / Cloudflare Pages
+---
 
-1. Host this repository directly (no build step required).
-2. After your live URL is assigned, replace `https://YOUR-DOMAIN.example/` in `sitemap.xml` and optionally convert relative `hreflang` links in `index.html` and `en.html` to absolute URLs + add `<link rel="canonical">`.
+## Quick Start
 
-## Local Usage
+### Option 1: Direct Local File (Zero Setup)
+Double-click `index.html` (Traditional Chinese) or `en.html` (English) in Chrome or Safari.
 
-Simply double-click `index.html` (or `en.html`) in Chrome or Safari. For Chrome/Edge File System Access API folder-write support and Service Worker offline installation, serve over `localhost` or HTTPS:
-
+### Option 2: Local HTTP Server (Unlocks PWA & Folder-Write Bulk Download)
 ```bash
 python3 -m http.server 8000
 ```
+Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
+
+> **iPhone HEVC (`.mov`) Tip**: Safari provides the best native hardware decoding for HEVC/H.265 `.mov` recordings. Chrome/Edge provide the File System Access API for writing all exported ZIPs to a single chosen folder.
+
+---
+
+## Documentation
+
+- [Product Specification (PRD)](./docs/PRODUCT_SPEC.md)
+- [Technical Architecture & Algorithms](./docs/ARCHITECTURE.md)
+- [Security Policy & Guarantees](./SECURITY.md)
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Changelog](./CHANGELOG.md)
+
+---
+
+## CI/CD & Deployment
+
+- **CI (`.github/workflows/ci.yml`)**: Automatically validates JSON/XML, JSON-LD structured data, JavaScript syntax (`index.html`, `en.html`, `sw.js`), strict CSP & offline guarantees, secret/sink security checks, and ZIP STORE archive integrity on every push and pull request.
+- **CD (`.github/workflows/pages.yml`)**: Automatically deploys the static site to **GitHub Pages** on push to `main`.
+  - To enable: in GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+- **Cloudflare Pages / Netlify**: Simply connect the repo with no build command and output directory `/`; [`_headers`](./_headers) automatically applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, and full HTTP CSP (`frame-ancestors 'none'`).
+
+After your live domain is active, update `https://YOUR-DOMAIN.example/` in [`sitemap.xml`](./sitemap.xml) and submit it to Google Search Console.
+
+## License
+
+Released under the [MIT License](./LICENSE).
