@@ -98,9 +98,16 @@ jobs:
 
           for fname in ("index.html", "en.html"):
               html = Path(fname).read_text(encoding="utf-8")
-              urls = re.findall(r'https?://[^\s"\'<>\\)]+', html, re.I)
-              unexpected = [u for u in urls if u not in ALLOWED_URLS and not u.startswith(ALLOWED_SITE_PREFIX)]
+              urls = re.findall(r'https?://[^\s"\'<>\\);]+', html, re.I)
+              unexpected = [
+                  u for u in urls
+                  if u not in ALLOWED_URLS
+                  and not u.startswith(ALLOWED_SITE_PREFIX)
+                  and not u.startswith("https://www.googletagmanager.com/gtag/js")
+              ]
               assert not unexpected, f"Unexpected external URLs in {fname}: {unexpected}"
+              assert "G-J4D050KWKV" in html, f"Missing GA4 ID in {fname}"
+              assert 'name="google-site-verification" content="FN3cjf-b7VlHvxQSW47jDZCpXTsw0jXtJfx8D-azRzI"' in html, f"Missing GSC tag in {fname}"
               assert 'http-equiv="Content-Security-Policy"' in html, f"Missing CSP in {fname}"
               assert "form-action 'none'" in html and "object-src 'none'" in html and "base-uri 'none'" in html, f"Weak CSP in {fname}"
               assert 'name="referrer" content="no-referrer"' in html, f"Missing no-referrer in {fname}"

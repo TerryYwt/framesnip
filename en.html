@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com; media-src blob:; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';" />
 <meta name="referrer" content="no-referrer" />
+<meta name="google-site-verification" content="FN3cjf-b7VlHvxQSW47jDZCpXTsw0jXtJfx8D-azRzI" />
 <link rel="manifest" href="./manifest.json" />
 <title>FrameSnip — Free Offline Video Frame Extractor (No Upload)</title>
 <meta name="description" content="Extract unique frames from MP4, iPhone MOV &amp; WebM 100% locally in your browser. Zero uploads, lossless PNG/JPG/WebP, Smart Dedupe &amp; batch ZIP export." />
@@ -35,7 +36,13 @@
 <meta name="twitter:image" content="https://terryywt.github.io/framesnip/og-preview.png" />
 
 <!-- Structured Data (JSON-LD): WebApplication + HowTo + FAQPage -->
-<!-- GA4 disabled (set GA_MEASUREMENT_ID in scripts/build.mjs to enable anonymous usage events) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J4D050KWKV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J4D050KWKV', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

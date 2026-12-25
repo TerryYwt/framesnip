@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const SITE_URL = 'https://terryywt.github.io/framesnip/';
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-J4D050KWKV';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
