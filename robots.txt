@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://terryywt.github.io/framesnip/sitemap.xml

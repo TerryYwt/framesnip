@@ -1,6 +1,6 @@
-# Contributing to FlowSnap
+# Contributing to FrameSnip
 
-Thank you for helping improve FlowSnap! This project intentionally stays **zero-dependency, zero-build, and 100% offline**.
+Thank you for helping improve FrameSnip! This project intentionally stays **zero-dependency, zero-build, and 100% offline**.
 
 ## Core Principles
 

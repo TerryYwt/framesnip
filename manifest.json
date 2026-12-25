@@ -1,7 +1,7 @@
 {
-  "name": "FlowSnap — Local Video Screenshot & Frame Extractor",
-  "short_name": "FlowSnap",
-  "description": "100% offline in-browser video frame extractor and screenshot deduplicator. Videos never leave your device.",
+  "name": "FrameSnip — Offline Video Frame Extractor",
+  "short_name": "FrameSnip",
+  "description": "100% offline in-browser video frame extractor & Smart Dedupe tool. MP4 / iPhone MOV / WebM to PNG, JPG, WebP with zero uploads.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -13,6 +13,21 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "FrameSnip (English)",
+      "short_name": "English",
+      "description": "Open FrameSnip in English",
+      "url": "./en.html",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }

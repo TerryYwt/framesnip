@@ -1,10 +1,10 @@
-# FlowSnap — 100% Offline Video Frame Extractor & Screenshot Deduplicator
+# FrameSnip — 100% Offline Video Frame Extractor & Screenshot Deduplicator
 
 [![CI](https://github.com/TerryYwt/flowsnap/actions/workflows/ci.yml/badge.svg)](https://github.com/TerryYwt/flowsnap/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/TerryYwt/flowsnap/actions/workflows/pages.yml/badge.svg)](https://github.com/TerryYwt/flowsnap/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B4B4E.svg)](./LICENSE)
 
-FlowSnap is a **zero-upload, single-page local web app (PWA)** that batch-extracts screenshots and deduplicated keyframes from MP4, MOV, and WebM videos directly inside your browser.
+FrameSnip is a **zero-upload, single-page local web app (PWA)** that batch-extracts screenshots and deduplicated keyframes from MP4, MOV, and WebM videos directly inside your browser.
 
 - **繁體中文版（線上影片截圖／影片轉圖片）**: [`index.html`](./index.html)
 - **English Version (Video Frame Extractor / MP4 to PNG)**: [`en.html`](./en.html)
@@ -15,8 +15,8 @@ FlowSnap is a **zero-upload, single-page local web app (PWA)** that batch-extrac
 
 | Feature | Description |
 | :--- | :--- |
-| **100% Local & Offline** | All decoding, dHash / pixel-diff deduplication, image encoding, and ZIP STORE packaging run in browser memory. Zero backend, zero CDNs, zero tracking. |
-| **PWA Installable** | Includes `manifest.json` and same-origin `sw.js` so users can visit once online and use FlowSnap completely offline thereafter. |
+| **100% Local Video Processing** | Videos and images are processed 100% locally in your browser and never uploaded to any server. Optional anonymous GA4 usage events (no filenames, no video content, disabled by default when `GA_MEASUREMENT_ID` is empty) help improve the product. |
+| **PWA Installable** | Includes `manifest.json` and same-origin `sw.js` so users can visit once online and use FrameSnip completely offline thereafter. |
 | **3 Extraction Modes** | **Smart Dedupe** (keyframe change detection), **Fixed FPS** (interval sequence extraction), and **First & Last Frame**. |
 | **3 Output Formats** | Full-resolution lossless **PNG**, compact **JPG**, and **WebP** with zero watermarks. |
 | **RAM-Safe Batch Queue** | Processes multiple videos or entire folders sequentially, immediately revoking Blob URLs and zeroing temporary canvases after each video. |
@@ -44,6 +44,7 @@ Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
 
 - [Product Specification (PRD)](./docs/PRODUCT_SPEC.md)
 - [Technical Architecture & Algorithms](./docs/ARCHITECTURE.md)
+- [Privacy Policy (Bilingual)](./privacy.html)
 - [Security Policy & Guarantees](./SECURITY.md)
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Changelog](./CHANGELOG.md)
@@ -57,7 +58,7 @@ Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
   - To enable: in GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 - **Cloudflare Pages / Netlify**: Simply connect the repo with no build command and output directory `/`; [`_headers`](./_headers) automatically applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, and full HTTP CSP (`frame-ancestors 'none'`).
 
-After your live domain is active, update `https://YOUR-DOMAIN.example/` in [`sitemap.xml`](./sitemap.xml) and submit it to Google Search Console.
+Live GitHub Pages URL: `https://terryywt.github.io/framesnip/` (English: `https://terryywt.github.io/framesnip/en.html`). To switch domains or enable anonymous GA4 events later, edit `SITE_URL` / `GA_MEASUREMENT_ID` in [`scripts/build.mjs`](./scripts/build.mjs) and run `node scripts/build.mjs`.
 
 ## License
 

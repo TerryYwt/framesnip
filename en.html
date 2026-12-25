@@ -3,41 +3,55 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com; media-src blob:; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';" />
 <meta name="referrer" content="no-referrer" />
+<meta name="google-site-verification" content="FN3cjf-b7VlHvxQSW47jDZCpXTsw0jXtJfx8D-azRzI" />
 <link rel="manifest" href="./manifest.json" />
-<title>FlowSnap — Free Video Frame Extractor Online | Extract Frames from Video &amp; MP4 to PNG</title>
-<meta name="description" content="Free online video frame extractor that runs 100% locally in your browser with zero uploads, no watermarks, and no file size limits. Batch convert MP4, iPhone MOV, and WebM to PNG, JPG, or WebP with Smart Dedupe, Fixed FPS (extract all frames), and First &amp; Last Frame modes." />
-<meta name="keywords" content="video frame extractor, frame extractor from video, extract frames from video, mp4 to png, video to frames, video to png, video frame extractor online, video to image converter, video to screenshot, extract all frames from video, video screenshot online, first last frame extractor, offline video frame extractor" />
+<title>FrameSnip — Free Offline Video Frame Extractor (No Upload)</title>
+<meta name="description" content="Extract unique frames from MP4, iPhone MOV &amp; WebM 100% locally in your browser. Zero uploads, lossless PNG/JPG/WebP, Smart Dedupe &amp; batch ZIP export." />
+<meta name="keywords" content="video frame extractor, frame extractor from video, extract frames from video, mp4 to png, video to frames, video to png, offline video frame extractor, smart dedupe, batch zip export, FrameSnip" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#1B4B4E" />
-<link rel="alternate" hreflang="en" href="./en.html" />
-<link rel="alternate" hreflang="zh-Hant" href="./index.html" />
-<link rel="alternate" hreflang="x-default" href="./en.html" />
+<link rel="canonical" href="https://terryywt.github.io/framesnip/en.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://terryywt.github.io/framesnip/" />
+<link rel="alternate" hreflang="en" href="https://terryywt.github.io/framesnip/en.html" />
+<link rel="alternate" hreflang="x-default" href="https://terryywt.github.io/framesnip/en.html" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4B4E'/%3E%3Crect x='6' y='8' width='8' height='16' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='18' y='8' width='8' height='16' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M14 16h4' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-<!-- Open Graph / Social Share Metadata (update canonical, hreflang, og:url & og:image with full domain when deployed) -->
+<!-- Open Graph / Social Share Metadata -->
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="zh_TW" />
 <meta property="og:locale:alternate" content="zh_HK" />
-<meta property="og:site_name" content="FlowSnap" />
-<meta property="og:title" content="FlowSnap — Free Video Frame Extractor Online | Extract Frames &amp; MP4 to PNG" />
-<meta property="og:description" content="100% private in-browser video frame extractor—no uploads, no watermarks. Batch convert MP4, MOV &amp; WebM to lossless PNG, JPG, or WebP with Smart Dedupe, Fixed FPS, or First &amp; Last Frame modes." />
+<meta property="og:site_name" content="FrameSnip" />
+<meta property="og:url" content="https://terryywt.github.io/framesnip/en.html" />
+<meta property="og:title" content="FrameSnip — Free Offline Video Frame Extractor (No Upload)" />
+<meta property="og:description" content="Extract unique frames from MP4, iPhone MOV &amp; WebM 100% locally in your browser. Zero uploads, lossless PNG/JPG/WebP, Smart Dedupe &amp; batch ZIP export." />
+<meta property="og:image" content="https://terryywt.github.io/framesnip/og-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="FlowSnap — Free Online Video Frame Extractor &amp; MP4 to PNG" />
-<meta name="twitter:description" content="Extract unique keyframes or all frames from MP4, MOV &amp; WebM videos 100% locally in your browser. Download single images or per-video ZIP archives." />
+<meta name="twitter:title" content="FrameSnip — Free Offline Video Frame Extractor (No Upload)" />
+<meta name="twitter:description" content="Extract unique frames from MP4, iPhone MOV &amp; WebM 100% locally in your browser. Zero uploads, lossless PNG/JPG/WebP, Smart Dedupe &amp; batch ZIP export." />
+<meta name="twitter:image" content="https://terryywt.github.io/framesnip/og-preview.png" />
 
 <!-- Structured Data (JSON-LD): WebApplication + HowTo + FAQPage -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J4D050KWKV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J4D050KWKV', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "FlowSnap — Free Online Video Frame Extractor & MP4 to PNG Converter",
+      "name": "FrameSnip — Free Offline Video Frame Extractor",
       "alternateName": [
-        "FlowSnap",
+        "FrameSnip",
         "Video Frame Extractor Online",
         "Extract Frames from Video",
         "MP4 to PNG Converter",
@@ -54,7 +68,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Free online video frame extractor that runs 100% locally in your browser with zero uploads, no watermarks, and no file size limits. Batch convert MP4, MOV, and WebM videos to lossless PNG, JPG, or WebP frames using Smart Auto-Deduplication, Fixed Interval (Extract All Frames), or First & Last Frame modes, with one-click per-video ZIP export.",
+      "description": "Extract unique frames from MP4, iPhone MOV & WebM 100% locally in your browser. Zero uploads, lossless PNG/JPG/WebP, Smart Dedupe & batch ZIP export.",
       "featureList": [
         "100% local in-browser processing — videos never leave your device, works offline",
         "Three extraction modes: Smart Auto-Dedupe, Fixed FPS (Extract All Frames), and First & Last Frame",
@@ -63,7 +77,8 @@
         "Dual-threshold dHash + Mean Pixel Diff deduplication with blur skipping and timer debounce",
         "Instant single-frame download plus per-video ZIP archives with sequential numbering and offline overview.html",
         "Full-resolution lightbox preview and one-click removal of sensitive or unwanted frames"
-      ]
+      ],
+      "url": "https://terryywt.github.io/framesnip/en.html"
     },
     {
       "@type": "HowTo",
@@ -75,7 +90,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Drop One or Multiple Videos (or an Entire Folder)",
-          "text": "Drag and drop MP4, MOV, or WebM files into FlowSnap. Metadata is read locally in your browser with zero upload wait time."
+          "text": "Drag and drop MP4, MOV, or WebM files into FrameSnip. Metadata is read locally in your browser with zero upload wait time."
         },
         {
           "@type": "HowToStep",
@@ -105,7 +120,7 @@
           "name": "How do I extract frames from a video online without uploading my files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Drop your MP4, MOV, or WebM file into FlowSnap and click Extract All. All decoding, frame comparison, PNG/JPG/WebP encoding, and ZIP creation happen locally inside your browser using HTML5 Canvas and JavaScript—nothing is ever sent to a remote server."
+            "text": "Drop your MP4, MOV, or WebM file into FrameSnip and click Extract All. All decoding, frame comparison, PNG/JPG/WebP encoding, and ZIP creation happen locally inside your browser using HTML5 Canvas and JavaScript—nothing is ever sent to a remote server."
           }
         },
         {
@@ -129,7 +144,7 @@
           "name": "How can I quickly grab just the first and last frame of a video?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Select the First & Last mode before running extraction. FlowSnap instantly seeks to the opening frame and final crisp frame of each video in your queue—ideal for thumbnails, comparisons, and AI video-to-video workflows."
+            "text": "Select the First & Last mode before running extraction. FrameSnip instantly seeks to the opening frame and final crisp frame of each video in your queue—ideal for thumbnails, comparisons, and AI video-to-video workflows."
           }
         },
         {
@@ -137,7 +152,7 @@
           "name": "Is there a file size limit or watermark?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No watermarks and no artificial upload caps. Because FlowSnap processes videos sequentially on your own device and immediately frees each video's memory buffer after finishing, you can batch-extract large recordings without crashing your browser."
+            "text": "No watermarks and no artificial upload caps. Because FrameSnip processes videos sequentially on your own device and immediately frees each video's memory buffer after finishing, you can batch-extract large recordings without crashing your browser."
           }
         },
         {
@@ -145,7 +160,7 @@
           "name": "Which formats and browsers work best, including iPhone .mov videos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FlowSnap supports MP4, MOV, and WebM across Chrome, Safari, Edge, and Firefox. For iPhone HEVC (H.265) .mov recordings, Safari provides the best native hardware decoding. On Chrome and Edge, bulk ZIP download can write directly to a chosen local folder via the File System Access API."
+            "text": "FrameSnip supports MP4, MOV, and WebM across Chrome, Safari, Edge, and Firefox. For iPhone HEVC (H.265) .mov recordings, Safari provides the best native hardware decoding. On Chrome and Edge, bulk ZIP download can write directly to a chosen local folder via the File System Access API."
           }
         }
       ]
@@ -1777,6 +1792,89 @@
     gap: 12px;
     flex-wrap: wrap;
   }
+
+  /* No-Upload Before/After Comparison Card (Inline SVG) */
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .compare-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .compare-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compare-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+  @media (max-width: 760px) {
+    .compare-grid {
+      grid-template-columns: 1fr;
+    }
+    .compare-arrow {
+      transform: rotate(90deg);
+      justify-self: center;
+    }
+  }
+
+  .compare-panel {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+
+  .compare-panel.is-good {
+    background: #F4F9F7;
+    border-color: rgba(27, 75, 78, 0.28);
+  }
+
+  .compare-panel svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .compare-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
@@ -1791,7 +1889,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">FlowSnap — Free Online Video Frame Extractor &amp; MP4 to PNG</h1>
+          <h1 class="brand-title">FrameSnip — Free Online Video Frame Extractor &amp; MP4 to PNG</h1>
           <p class="brand-subtitle">Batch extract frames from MP4 / MOV / WebM to lossless PNG, JPG &amp; WebP · Smart Dedupe, Fixed FPS &amp; First/Last Frame</p>
         </div>
       </div>
@@ -1949,6 +2047,73 @@
       </div>
     </section>
 
+
+    <!-- Static Inline SVG Before/After Comparison (Zero Uploads / Zero External Assets) -->
+    <section class="compare-card" aria-label="How It Works: Fixed FPS vs Smart Dedupe">
+      <div class="compare-head">
+        <h2 class="compare-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          How It Works: Fixed FPS vs Smart Dedupe
+        </h2>
+        <span class="compare-sub">Static preview — see how FrameSnip removes duplicate frames automatically before you drop a video</span>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-panel">
+          <svg viewBox="0 0 420 96" role="img" aria-label="Fixed FPS (duplicates) - 6 frames (3 dupes)">
+            <text x="2" y="16" font-size="12" font-weight="700" fill="#5B6666" font-family="-apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif">Fixed FPS (duplicates)</text>
+            <text x="418" y="16" text-anchor="end" font-size="11.5" font-weight="700" fill="#B43E37" font-family="ui-monospace, Menlo, monospace">6 frames (3 dupes)</text>
+            <g transform="translate(0, 28)">
+              <rect x="2" y="0" width="60" height="52" rx="8" fill="#1B4B4E"/>
+              <rect x="10" y="10" width="44" height="6" rx="3" fill="#ffffff" opacity="0.7"/>
+              <rect x="10" y="22" width="30" height="4" rx="2" fill="#ffffff" opacity="0.45"/>
+
+              <rect x="72" y="0" width="60" height="52" rx="8" fill="#1B4B4E" opacity="0.38"/>
+              <rect x="72" y="0" width="60" height="52" rx="8" fill="none" stroke="#B43E37" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="102" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#B43E37" font-family="-apple-system, sans-serif">DUP</text>
+
+              <rect x="142" y="0" width="60" height="52" rx="8" fill="#C77C3C"/>
+              <circle cx="172" cy="24" r="10" fill="#ffffff" opacity="0.75"/>
+
+              <rect x="212" y="0" width="60" height="52" rx="8" fill="#C77C3C" opacity="0.38"/>
+              <rect x="212" y="0" width="60" height="52" rx="8" fill="none" stroke="#B43E37" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="242" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#B43E37" font-family="-apple-system, sans-serif">DUP</text>
+
+              <rect x="282" y="0" width="60" height="52" rx="8" fill="#C77C3C" opacity="0.38"/>
+              <rect x="282" y="0" width="60" height="52" rx="8" fill="none" stroke="#B43E37" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="312" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#B43E37" font-family="-apple-system, sans-serif">DUP</text>
+
+              <rect x="352" y="0" width="60" height="52" rx="8" fill="#3A5E7A"/>
+              <rect x="360" y="12" width="44" height="28" rx="4" fill="#ffffff" opacity="0.35"/>
+            </g>
+          </svg>
+        </div>
+        <div class="compare-arrow" aria-hidden="true">→</div>
+        <div class="compare-panel is-good">
+          <svg viewBox="0 0 420 96" role="img" aria-label="FrameSnip Smart Dedupe - 3 clean frames">
+            <text x="2" y="16" font-size="12" font-weight="700" fill="#1E6B50" font-family="-apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif">FrameSnip Smart Dedupe</text>
+            <text x="418" y="16" text-anchor="end" font-size="11.5" font-weight="700" fill="#1E6B50" font-family="ui-monospace, Menlo, monospace">3 clean frames</text>
+            <g transform="translate(0, 28)">
+              <rect x="2" y="0" width="126" height="52" rx="8" fill="#1B4B4E"/>
+              <rect x="14" y="12" width="64" height="7" rx="3.5" fill="#ffffff" opacity="0.78"/>
+              <rect x="14" y="25" width="44" height="4.5" rx="2" fill="#ffffff" opacity="0.5"/>
+              <rect x="86" y="30" width="34" height="14" rx="7" fill="#1E6B50"/>
+              <text x="103" y="40.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" font-family="ui-monospace, monospace">KEPT #01</text>
+
+              <rect x="144" y="0" width="126" height="52" rx="8" fill="#C77C3C"/>
+              <circle cx="174" cy="26" r="12" fill="#ffffff" opacity="0.78"/>
+              <rect x="228" y="30" width="34" height="14" rx="7" fill="#1E6B50"/>
+              <text x="245" y="40.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" font-family="ui-monospace, monospace">KEPT #02</text>
+
+              <rect x="286" y="0" width="126" height="52" rx="8" fill="#3A5E7A"/>
+              <rect x="298" y="11" width="58" height="30" rx="4" fill="#ffffff" opacity="0.38"/>
+              <rect x="370" y="30" width="34" height="14" rx="7" fill="#1E6B50"/>
+              <text x="387" y="40.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" font-family="ui-monospace, monospace">KEPT #03</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
     <!-- Upload Queue & Batch Progress -->
     <section class="card">
       <div class="card-header">
@@ -2060,7 +2225,7 @@
       <div class="seo-hero">
         <span class="seo-eyebrow">Video Frame Extractor Online · MP4 to PNG · Video to Frames</span>
         <h2>Extract Crisp Frames from Any Video Online—No Uploads, No FFmpeg, No Watermarks</h2>
-        <p>Whether you need a fast <strong>video frame extractor</strong> for unique keyframes, a clean <strong>MP4 to PNG / JPG converter</strong> to extract all frames at fixed FPS, or an instant <strong>first &amp; last frame extractor</strong>, FlowSnap runs 100% locally inside your browser. Skip cloud upload wait times, 100MB file caps, and complex FFmpeg commands while keeping private recordings completely on your device.</p>
+        <p>Whether you need a fast <strong>video frame extractor</strong> for unique keyframes, a clean <strong>MP4 to PNG / JPG converter</strong> to extract all frames at fixed FPS, or an instant <strong>first &amp; last frame extractor</strong>, FrameSnip runs 100% locally inside your browser. Skip cloud upload wait times, 100MB file caps, and complex FFmpeg commands while keeping private recordings completely on your device.</p>
       </div>
 
       <div class="seo-grid-4">
@@ -2077,12 +2242,12 @@
         <article class="seo-card">
           <span class="seo-card-badge">100% Local &amp; Private</span>
           <h3>Zero Server Uploads &amp; No File Size Caps</h3>
-          <p>Everything executes in browser memory—even offline with no internet connection. Inspect extracted frames in the full-res lightbox and permanently remove sensitive screens before exporting.</p>
+          <p>Videos and images are processed 100% locally in your browser and never uploaded to any server—even offline. Only optional anonymous GA4 usage events may be collected (no filenames or video content). Inspect extracted frames in the full-res lightbox and permanently remove sensitive screens before exporting.</p>
         </article>
         <article class="seo-card">
           <span class="seo-card-badge">RAM-Safe Batch Queue</span>
           <h3>Process Entire Folders Without Crashing</h3>
-          <p>Drop dozens of recordings at once. FlowSnap processes one video at a time, frees each video Blob URL and canvas buffer immediately, and outputs one clean ZIP plus an offline <code>overview.html</code> per video.</p>
+          <p>Drop dozens of recordings at once. FrameSnip processes one video at a time, frees each video Blob URL and canvas buffer immediately, and outputs one clean ZIP plus an offline <code>overview.html</code> per video.</p>
         </article>
       </div>
 
@@ -2159,7 +2324,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>How do I extract frames from a video online without uploading my files?</summary>
-            <p>Drop your MP4, MOV, or WebM file into FlowSnap and click Extract All. All video decoding, frame comparison, PNG/JPG/WebP encoding, and ZIP creation happen locally inside your browser using HTML5 Canvas and JavaScript—nothing is ever sent to a remote server.</p>
+            <p>Drop your MP4, MOV, or WebM file into FrameSnip and click Extract All. All video decoding, frame comparison, PNG/JPG/WebP encoding, and ZIP creation happen locally inside your browser using HTML5 Canvas and JavaScript—nothing is ever sent to a remote server.</p>
           </details>
           <details class="faq-item">
             <summary>Can I convert MP4 to PNG or extract all frames from a video without FFmpeg?</summary>
@@ -2171,15 +2336,15 @@
           </details>
           <details class="faq-item">
             <summary>How can I quickly grab just the first and last frame of a video?</summary>
-            <p>Select the <strong>First &amp; Last</strong> mode before running extraction. FlowSnap instantly seeks to the opening frame and final crisp frame of each video in your queue—ideal for thumbnails, comparisons, and AI video workflows.</p>
+            <p>Select the <strong>First &amp; Last</strong> mode before running extraction. FrameSnip instantly seeks to the opening frame and final crisp frame of each video in your queue—ideal for thumbnails, comparisons, and AI video workflows.</p>
           </details>
           <details class="faq-item">
             <summary>Is there a file size limit or watermark?</summary>
-            <p>No watermarks and no artificial upload caps. Because FlowSnap processes videos sequentially on your own device and immediately frees each video's memory buffer after finishing, you can batch-extract large recordings without crashing your browser.</p>
+            <p>No watermarks and no artificial upload caps. Because FrameSnip processes videos sequentially on your own device and immediately frees each video's memory buffer after finishing, you can batch-extract large recordings without crashing your browser.</p>
           </details>
           <details class="faq-item">
             <summary>Which formats and browsers work best, including iPhone .mov videos?</summary>
-            <p>FlowSnap supports MP4, MOV, and WebM across Chrome, Safari, Edge, and Firefox. For iPhone HEVC (H.265) <code>.mov</code> recordings, Safari provides the best native hardware decoding. On Chrome and Edge, bulk ZIP download can write directly to a chosen local folder via the File System Access API.</p>
+            <p>FrameSnip supports MP4, MOV, and WebM across Chrome, Safari, Edge, and Firefox. For iPhone HEVC (H.265) <code>.mov</code> recordings, Safari provides the best native hardware decoding. On Chrome and Edge, bulk ZIP download can write directly to a chosen local folder via the File System Access API.</p>
           </details>
         </div>
       </article>
@@ -2187,8 +2352,8 @@
   </main>
 
   <footer class="app-footer">
-    <span>FlowSnap — Free Online Video Frame Extractor &amp; MP4 to PNG Converter (MP4 / MOV / WebM · Lossless PNG, JPG, WebP · Pure JS ZIP)</span>
-    <span>100% Local Offline · Zero Uploads · <a href="./index.html" style="color:var(--primary);font-weight:600;text-decoration:none;">繁體中文版（線上影片截圖）</a></span>
+    <span>FrameSnip — Free Online Video Frame Extractor &amp; MP4 to PNG Converter (MP4 / MOV / WebM · Lossless PNG, JPG, WebP · Pure JS ZIP)</span>
+    <span>100% Local Offline · Zero Uploads · <a href="./privacy.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Privacy Policy</a> · <a href="./index.html" style="color:var(--primary);font-weight:600;text-decoration:none;">繁體中文版</a></span>
   </footer>
 
   <!-- Lightbox Modal -->
@@ -2422,6 +2587,28 @@
       el.style.transition = 'opacity 0.25s ease';
       setTimeout(() => el.remove(), 260);
     }, duration);
+  }
+
+
+  // =========================================================================
+  // 2B. ANONYMOUS GA4 EVENT HELPER (ZERO PII — safe no-op if disabled/offline)
+  // =========================================================================
+  function frameCountBucket(n) {
+    if (!n || n <= 0) return '0';
+    if (n <= 5) return '1-5';
+    if (n <= 20) return '6-20';
+    if (n <= 50) return '21-50';
+    return '51+';
+  }
+
+  function trackEvent(eventName, params = {}) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+    } catch (_) {
+      // Never break extraction or export if analytics is blocked or offline
+    }
   }
 
   function getGlobalSettings() {
@@ -2739,6 +2926,11 @@
         settings: { ...globalCfg }
       });
       added++;
+      const extMatch = String(file.name || '').toLowerCase().match(/\.([a-z0-9]+)$/);
+      trackEvent('video_queued', {
+        file_ext: extMatch ? extMatch[1] : 'unknown',
+        batch_count: valid.length
+      });
     }
 
     if (added > 0) {
@@ -2941,6 +3133,10 @@
     renderQueue();
 
     const cfg = videoItem.settings;
+    trackEvent('extract_started', {
+      mode: cfg.mode || 'dedupe',
+      output_format: cfg.format || 'png'
+    });
     const effectiveDhash = cfg.dhashThreshold + (cfg.ignoreTimer ? 6 : 0);
     const effectiveMeanDiff = cfg.meanDiffThreshold + (cfg.ignoreTimer ? 6 : 0);
     const motionDhash = Math.max(7, Math.round(effectiveDhash * 0.72));
@@ -3117,6 +3313,11 @@
 
       videoItem.status = 'done';
       videoItem.progress = 100;
+      trackEvent('extract_completed', {
+        mode: cfg.mode || 'dedupe',
+        output_format: cfg.format || 'png',
+        frame_count_bucket: frameCountBucket(videoItem.frames.length)
+      });
     } catch (err) {
       if (state.cancelRequested) {
         videoItem.status = 'waiting';
@@ -3327,7 +3528,7 @@
   <header>
     <div>
       <h1>${escapeHtml(video.name)} — Frames Timeline Overview (${exportedItems.length} frames)</h1>
-      <div class="meta">${video.width || '—'}×${video.height || '—'} · Duration ${formatDuration(video.duration)} · Generated offline by FlowSnap</div>
+      <div class="meta">${video.width || '—'}×${video.height || '—'} · Duration ${formatDuration(video.duration)} · Generated offline by FrameSnip</div>
     </div>
     <button id="toggleView" class="btn" type="button">Switch to Grid View</button>
   </header>
@@ -3411,6 +3612,7 @@
     const url = URL.createObjectURL(frame.imageBlob);
     triggerBrowserDownloadUrl(url, fname);
     setTimeout(() => URL.revokeObjectURL(url), 15000);
+    trackEvent('export_single', { output_format: ext });
     showToast(`Downloading frame: ${fname}`, 'success', 3000);
   }
 
@@ -3446,6 +3648,7 @@
       const zipName = `${getBaseName(video.name)}_KeyScreens.zip`;
       const blobUrl = registerGeneratedZip({ videoId: video.id, zipName, blob, count });
       triggerBrowserDownloadUrl(blobUrl, zipName);
+      trackEvent('export_zip', { frame_count_bucket: frameCountBucket(count) });
       showToast(`Started download: ${zipName} (check Downloads folder, or click the green link above)`, 'success', 5500);
     } catch (err) {
       showToast(err.message || 'ZIP packaging failed', 'error');
@@ -3502,6 +3705,7 @@
             });
             written++;
           }
+          trackEvent('export_folder', { file_count: written });
           showToast(`Saved ${written} ZIP archive${written > 1 ? 's' : ''} directly to "${dirHandle.name || 'Selected Folder'}".`, 'success', 5500);
           return;
         }
@@ -3517,6 +3721,7 @@
         const { blob, count } = await buildVideoZip(video);
         const blobUrl = registerGeneratedZip({ videoId: video.id, zipName, blob, count });
         triggerBrowserDownloadUrl(blobUrl, zipName);
+      trackEvent('export_zip', { frame_count_bucket: frameCountBucket(count) });
         if (i < readyVideos.length - 1) {
           await sleep(650);
         }
@@ -4218,6 +4423,7 @@
     });
   }
 })();
+
 </script>
 </body>
 </html>

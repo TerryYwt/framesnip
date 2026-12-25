@@ -1,6 +1,6 @@
-# FlowSnap Product Specification (PRD)
+# FrameSnip Product Specification (PRD)
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Status:** Released  
 **Languages:** Traditional Chinese (`index.html`, `zh-Hant`) & English (`en.html`, `en`)
 
@@ -13,7 +13,7 @@ Extracting clean screenshots or keyframes from videos and screen recordings toda
 - **Fixed-interval tools** dump hundreds of duplicate static frames that require tedious manual cleanup.
 - **CLI/developer tools** (FFmpeg, Python + OpenCV) require installation and scripting knowledge.
 
-FlowSnap delivers a fast, zero-upload, zero-install, privacy-first browser app that batch-processes videos into clean, deduplicated images right on the user's device.
+FrameSnip delivers a fast, zero-upload, zero-install, privacy-first browser app that batch-processes videos into clean, deduplicated images right on the user's device.
 
 ## 2. Target Users & Core Use Cases
 
@@ -55,7 +55,7 @@ FlowSnap delivers a fast, zero-upload, zero-install, privacy-first browser app t
 
 ## 4. Non-Functional Requirements
 
-- **Privacy & Offline**: Zero external runtime requests, zero analytics, zero CDNs; enforced via strict CSP (`connect-src 'none'`).
+- **Privacy & Offline**: Videos and images are processed 100% locally in the browser and never uploaded to any server. Optional anonymous GA4 usage events (no filenames, no paths, no video content; disabled when `GA_MEASUREMENT_ID` is empty) are governed by a minimal-privilege CSP and documented in `privacy.html`.
 - **Memory Safety**: Strict sequential queue; each video's Blob URL and canvases are released immediately upon completion/failure. Thumbnail grid uses compact JPEG previews (`max 420px`) while full-resolution blobs stay reserved for lightbox and export.
 - **Installability**: PWA manifest + same-origin Service Worker (`sw.js`) for full offline repeat visits.
 - **SEO**: Separate localized pages (`index.html`, `en.html`) with `hreflang` cross-links, Open Graph/Twitter cards, `WebApplication` + `HowTo` + `FAQPage` JSON-LD, `robots.txt`, and `sitemap.xml`.

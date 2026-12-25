@@ -1,13 +1,15 @@
-/* FlowSnap Offline Service Worker (strictly same-origin static shell caching) */
+/* FrameSnip Offline Service Worker (strictly same-origin static shell caching) */
 'use strict';
 
-const CACHE_NAME = 'flowsnap-offline-v1';
+const CACHE_NAME = 'framesnip-offline-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './en.html',
+  './privacy.html',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './og-preview.png'
 ];
 
 self.addEventListener('install', (event) => {

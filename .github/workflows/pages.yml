@@ -32,7 +32,7 @@ jobs:
       - name: Stage public site artifacts
         run: |
           mkdir -p _site
-          cp index.html en.html manifest.json sw.js icon.svg robots.txt sitemap.xml _headers _site/
+          cp index.html en.html privacy.html manifest.json sw.js icon.svg og-preview.png robots.txt sitemap.xml _headers _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
