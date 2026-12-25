@@ -1,6 +1,6 @@
 # FrameSnip Technical Architecture
 
-FrameSnip is intentionally built with **zero frameworks, zero external dependencies, and zero backend servers**. All code lives inside two self-contained HTML entry points (`index.html` and `en.html`) paired with lightweight PWA static assets.
+FrameSnip is intentionally built with **zero frameworks, zero external dependencies, and zero backend servers**. All code lives inside two self-contained HTML entry points (`index.html` and `zh/index.html`) paired with lightweight PWA static assets.
 
 ---
 
@@ -35,7 +35,7 @@ flowchart LR
 | **Deduplication Engine** | Computes a 64-bit horizontal gradient `dHash` (9×8 grayscale) and a 64×64 RGB buffer for Mean Absolute Difference. Optional transition-blur skipper defers capture while consecutive samples exceed motion thresholds (bounded by `maxTransitionWait`). |
 | **Memory Manager** | Uses compact JPEG thumbnails (`max 420px`) in the DOM grid to minimize GPU texture usage. Immediately revokes Blob URLs on frame deletion, video removal, re-run, reset, and `beforeunload`. |
 | **Export Engine** | Packages selected frames re-numbered sequentially (`01_00m00s.ext`) alongside a self-contained, CSP-protected `overview.html` timeline report. |
-| **PWA Service Worker** | `sw.js` caches only the 5 same-origin static shell assets (`./`, `./index.html`, `./en.html`, `./manifest.json`, `./icon.svg`) and ignores all non-`GET` or cross-origin requests. |
+| **PWA Service Worker** | `sw.js` (`framesnip-offline-v3`) caches only same-origin static shell assets (network-first for HTML, cache-first for static assets) and ignores all non-`GET` or cross-origin requests. |
 
 ---
 
@@ -60,7 +60,7 @@ flowchart LR
 ```text
 .
 ├── index.html                    # Traditional Chinese app (zh-Hant)
-├── en.html                       # English app (en)
+├── zh/index.html                 # Traditional Chinese app (/zh/)
 ├── manifest.json                 # PWA Web App Manifest
 ├── sw.js                         # Same-origin offline Service Worker
 ├── icon.svg                      # Vector app icon

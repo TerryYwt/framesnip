@@ -2,7 +2,7 @@
 
 **Version:** 1.1.0  
 **Status:** Released  
-**Languages:** Traditional Chinese (`index.html`, `zh-Hant`) & English (`en.html`, `en`)
+**Languages:** English (`index.html`, default `/`) & Traditional Chinese (`zh/index.html`, `/zh/`)
 
 ---
 
@@ -58,7 +58,7 @@ FrameSnip delivers a fast, zero-upload, zero-install, privacy-first browser app 
 - **Privacy & Offline**: Videos and images are processed 100% locally in the browser and never uploaded to any server. Optional anonymous GA4 usage events (no filenames, no paths, no video content; disabled when `GA_MEASUREMENT_ID` is empty) are governed by a minimal-privilege CSP and documented in `privacy.html`.
 - **Memory Safety**: Strict sequential queue; each video's Blob URL and canvases are released immediately upon completion/failure. Thumbnail grid uses compact JPEG previews (`max 420px`) while full-resolution blobs stay reserved for lightbox and export.
 - **Installability**: PWA manifest + same-origin Service Worker (`sw.js`) for full offline repeat visits.
-- **SEO**: Separate localized pages (`index.html`, `en.html`) with `hreflang` cross-links, Open Graph/Twitter cards, `WebApplication` + `HowTo` + `FAQPage` JSON-LD, `robots.txt`, and `sitemap.xml`.
+- **SEO**: Separate localized pages (`index.html`, `zh/index.html`) with `hreflang` cross-links, Open Graph/Twitter cards, `WebApplication` + `HowTo` + `FAQPage` JSON-LD, `robots.txt`, and `sitemap.xml`.
 
 ## 5. Browser Compatibility Matrix
 

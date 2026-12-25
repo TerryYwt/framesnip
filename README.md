@@ -28,13 +28,13 @@ FrameSnip is a **zero-upload, single-page local web app (PWA)** that batch-extra
 ## Quick Start
 
 ### Option 1: Direct Local File (Zero Setup)
-Double-click `index.html` (Traditional Chinese) or `en.html` (English) in Chrome or Safari.
+Double-click `index.html` (English) or `zh/index.html` (Traditional Chinese) in Chrome or Safari.
 
 ### Option 2: Local HTTP Server (Unlocks PWA & Folder-Write Bulk Download)
 ```bash
 python3 -m http.server 8000
 ```
-Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
+Open `http://localhost:8000/` (English) or `http://localhost:8000/zh/` (Traditional Chinese).
 
 > **iPhone HEVC (`.mov`) Tip**: Safari provides the best native hardware decoding for HEVC/H.265 `.mov` recordings. Chrome/Edge provide the File System Access API for writing all exported ZIPs to a single chosen folder.
 
@@ -53,7 +53,7 @@ Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
 
 ## CI/CD & Deployment
 
-- **CI (`.github/workflows/ci.yml`)**: Automatically validates JSON/XML, JSON-LD structured data, JavaScript syntax (`index.html`, `en.html`, `sw.js`), strict CSP & offline guarantees, secret/sink security checks, and ZIP STORE archive integrity on every push and pull request.
+- **CI (`.github/workflows/ci.yml`)**: Automatically validates JSON/XML, JSON-LD structured data, JavaScript syntax (`index.html`, `zh/index.html`, `sw.js`), strict CSP & offline guarantees, secret/sink security checks, dead-link guard (`en.html`), and ZIP STORE archive integrity on every push and pull request.
 - **CD (`.github/workflows/pages.yml`)**: Automatically deploys the static site to **GitHub Pages** on push to `main`.
   - To enable: in GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 - **Cloudflare Pages / Netlify**: Simply connect the repo with no build command and output directory `/`; [`_headers`](./_headers) automatically applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, and full HTTP CSP (`frame-ancestors 'none'`).
