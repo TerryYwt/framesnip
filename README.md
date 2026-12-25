@@ -1,7 +1,7 @@
 # FrameSnip — 100% Offline Video Frame Extractor & Screenshot Deduplicator
 
-[![CI](https://github.com/TerryYwt/flowsnap/actions/workflows/ci.yml/badge.svg)](https://github.com/TerryYwt/flowsnap/actions/workflows/ci.yml)
-[![Deploy GitHub Pages](https://github.com/TerryYwt/flowsnap/actions/workflows/pages.yml/badge.svg)](https://github.com/TerryYwt/flowsnap/actions/workflows/pages.yml)
+[![CI](https://github.com/craftforgood/framesnip/actions/workflows/ci.yml/badge.svg)](https://github.com/craftforgood/framesnip/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/craftforgood/framesnip/actions/workflows/pages.yml/badge.svg)](https://github.com/craftforgood/framesnip/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B4B4E.svg)](./LICENSE)
 
 FrameSnip is a **zero-upload, single-page local web app (PWA)** that batch-extracts screenshots and deduplicated keyframes from MP4, MOV, and WebM videos directly inside your browser.
@@ -58,7 +58,7 @@ Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
   - To enable: in GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 - **Cloudflare Pages / Netlify**: Simply connect the repo with no build command and output directory `/`; [`_headers`](./_headers) automatically applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, and full HTTP CSP (`frame-ancestors 'none'`).
 
-Live GitHub Pages URL: `https://terryywt.github.io/framesnip/` (English: `https://terryywt.github.io/framesnip/en.html`). To switch domains or enable anonymous GA4 events later, edit `SITE_URL` / `GA_MEASUREMENT_ID` in [`scripts/build.mjs`](./scripts/build.mjs) and run `node scripts/build.mjs`.
+Live GitHub Pages URL: `https://craftforgood.github.io/framesnip/` (English: `https://craftforgood.github.io/framesnip/en.html`). To switch domains or enable anonymous GA4 events later, edit `SITE_URL` / `GA_MEASUREMENT_ID` in [`scripts/build.mjs`](./scripts/build.mjs) and run `node scripts/build.mjs`.
 
 ## License
 

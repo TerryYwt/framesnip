@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SITE_URL = 'https://terryywt.github.io/framesnip/';
+export const SITE_URL = 'https://craftforgood.github.io/framesnip/';
 export const GA_MEASUREMENT_ID = 'G-J4D050KWKV';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

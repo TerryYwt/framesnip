@@ -79,7 +79,7 @@ jobs:
               "https://*.google-analytics.com",
               "https://*.analytics.google.com",
           }
-          ALLOWED_SITE_PREFIX = "https://terryywt.github.io/framesnip/"
+          ALLOWED_SITE_PREFIX = "https://craftforgood.github.io/framesnip/"
 
           for fpath in sorted(Path(".").rglob("*")):
               if any(p in {".git", ".github"} for p in fpath.parts) or not fpath.is_file():
