@@ -1,11 +1,10 @@
 /* FrameSnip Offline Service Worker (strictly same-origin static shell caching) */
 'use strict';
 
-const CACHE_NAME = 'framesnip-offline-v1';
+const CACHE_NAME = 'framesnip-offline-v2';
 const CORE_ASSETS = [
   './',
-  './index.html',
-  './en.html',
+  './zh/',
   './privacy.html',
   './manifest.json',
   './icon.svg',

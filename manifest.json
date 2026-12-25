@@ -2,7 +2,7 @@
   "name": "FrameSnip — Offline Video Frame Extractor",
   "short_name": "FrameSnip",
   "description": "100% offline in-browser video frame extractor & Smart Dedupe tool. MP4 / iPhone MOV / WebM to PNG, JPG, WebP with zero uploads.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F7F5F2",
@@ -17,10 +17,10 @@
   ],
   "shortcuts": [
     {
-      "name": "FrameSnip (English)",
-      "short_name": "English",
-      "description": "Open FrameSnip in English",
-      "url": "./en.html",
+      "name": "FrameSnip (繁體中文)",
+      "short_name": "繁體中文",
+      "description": "以繁體中文開啟 FrameSnip",
+      "url": "./zh/",
       "icons": [
         {
           "src": "./icon.svg",

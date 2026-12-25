@@ -31,7 +31,7 @@ jobs:
       - name: Verify reproducible build (zero dependencies)
         run: |
           node scripts/build.mjs
-          git diff --exit-code index.html en.html privacy.html sitemap.xml robots.txt
+          git diff --exit-code index.html zh/index.html privacy.html sitemap.xml robots.txt
 
       - name: Validate manifest.json and sitemap.xml
         run: |
@@ -39,10 +39,11 @@ jobs:
           import json, xml.etree.ElementTree as ET
           manifest = json.load(open("manifest.json", encoding="utf-8"))
           assert manifest["short_name"] == "FrameSnip"
-          assert manifest["start_url"] == "./index.html"
-          assert any(s.get("url") == "./en.html" for s in manifest.get("shortcuts", []))
+          assert manifest["start_url"] == "./"
+          assert any(s.get("url") == "./zh/" for s in manifest.get("shortcuts", []))
           sm = open("sitemap.xml", encoding="utf-8").read()
           assert "YOUR-DOMAIN.example" not in sm
+          assert "index.html" not in sm and "en.html" not in sm
           ET.parse("sitemap.xml")
           robots = open("robots.txt", encoding="utf-8").read()
           assert "Sitemap: https://" in robots
@@ -96,7 +97,7 @@ jobs:
                           line = txt.splitlines()[ln - 1].strip()
                           assert line.startswith("//"), f"Dangerous sink {label} in {fpath}:{ln}"
 
-          for fname in ("index.html", "en.html"):
+          for fname in ("index.html", "zh/index.html"):
               html = Path(fname).read_text(encoding="utf-8")
               urls = re.findall(r'https?://[^\s"\'<>\\);]+', html, re.I)
               unexpected = [
@@ -132,12 +133,12 @@ jobs:
           print("[PASS] Zero secrets, zero dangerous sinks across repo")
           PY
 
-      - name: Validate JS syntax (index.html, en.html, sw.js)
+      - name: Validate JS syntax (index.html, zh/index.html, sw.js)
         run: |
           node --check sw.js
           node - <<'JS'
           const fs = require('fs');
-          for (const file of ['index.html', 'en.html']) {
+          for (const file of ['index.html', 'zh/index.html']) {
             const html = fs.readFileSync(file, 'utf8');
             const m = html.match(/<script>\s*(\(\(\) => \{[\s\S]*)\s*<\/script>\s*<\/body>/);
             if (!m) throw new Error(`Main script block not found in ${file}`);
@@ -150,12 +151,13 @@ jobs:
         run: |
           node - <<'JS'
           const fs = require('fs');
-          for (const file of ['index.html', 'en.html']) {
+          for (const file of ['index.html', 'zh/index.html']) {
             const html = fs.readFileSync(file, 'utf8');
             const zipMatch = html.match(/(const CRC32_TABLE =[\s\S]*?return new Blob\(parts, \{ type: 'application\/zip' \}\);\s*\})/);
             if (!zipMatch) throw new Error(`ZIP builder not found in ${file}`);
             const fn = new Function(zipMatch[1] + '\nreturn { createZipStoreBlob };');
             const { createZipStoreBlob } = fn();
+            const safeOut = file.replace(/\//g, '_');
             (async () => {
               const blob = createZipStoreBlob([
                 { name: '01_00m00s.png', data: new Uint8Array([137,80,78,71,13,10,26,10]) },
@@ -163,14 +165,14 @@ jobs:
                 { name: 'overview.html', data: new TextEncoder().encode('<!DOCTYPE html><html><body>OK</body></html>') },
               ]);
               const buf = Buffer.from(await blob.arrayBuffer());
-              fs.writeFileSync(`/tmp/test_${file}.zip`, buf);
-              console.log(`[PASS] Generated /tmp/test_${file}.zip (${buf.length} bytes)`);
+              fs.writeFileSync(`/tmp/test_${safeOut}.zip`, buf);
+              console.log(`[PASS] Generated /tmp/test_${safeOut}.zip (${buf.length} bytes)`);
             })().catch((err) => { console.error(err); process.exit(1); });
           }
           JS
           python3 - <<'PY'
           import zipfile
-          for fname in ("index.html", "en.html"):
+          for fname in ("index.html", "zh_index.html"):
               p = f"/tmp/test_{fname}.zip"
               with zipfile.ZipFile(p, "r") as zf:
                   assert zf.testzip() is None, f"CRC mismatch in {p}"

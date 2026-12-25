@@ -3,10 +3,10 @@
  * FrameSnip zero-dependency static builder.
  * Uses only Node.js built-in modules (node:fs, node:path, node:url).
  *
- * Configuration constants:
- * - SITE_URL: live base URL with trailing slash.
- * - GA_MEASUREMENT_ID: optional public GA4 Measurement ID (e.g. "G-XXXXXXXXXX").
- *   Leave empty ("") to disable GA4 completely with zero network requests.
+ * URL structure (clean URLs, no `index.html` in links):
+ * - English (default): https://craftforgood.github.io/framesnip/    (index.html)
+ * - Traditional Chinese: https://craftforgood.github.io/framesnip/zh/ (zh/index.html)
+ * - Privacy Policy: https://craftforgood.github.io/framesnip/privacy.html
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,7 @@ const SRC = path.join(ROOT, 'src');
 const TEMPLATE = fs.readFileSync(path.join(SRC, 'template.html'), 'utf8');
 const PRIVACY_TEMPLATE = fs.readFileSync(path.join(SRC, 'privacy.template.html'), 'utf8');
 
-const LOCALES = ['i18n.zh-Hant.json', 'i18n.en.json'];
+const LOCALES = ['i18n.en.json', 'i18n.zh-Hant.json'];
 
 function escapeAttr(str) {
   return String(str)
@@ -50,14 +50,16 @@ function buildGaSnippet(measurementId) {
 function buildPage(localeFile) {
   const data = JSON.parse(fs.readFileSync(path.join(SRC, localeFile), 'utf8'));
   const canonicalUrl = SITE_URL + data.pagePath;
-  const zhUrl = SITE_URL;
-  const enUrl = SITE_URL + 'en.html';
+  const enUrl = SITE_URL;
+  const zhUrl = SITE_URL + 'zh/';
   const ogImageUrl = SITE_URL + 'og-preview.png';
+  const assetPrefix = data.assetPrefix || './';
 
   const jsonLdStr = JSON.stringify(data.jsonLd, null, 2).replaceAll('__SITE_URL__', canonicalUrl);
 
   const replacements = {
     '{{HTML_LANG}}': escapeAttr(data.htmlLang),
+    '{{ASSET_PREFIX}}': escapeAttr(assetPrefix),
     '{{META_TITLE}}': escapeAttr(data.metaTitle),
     '{{META_DESCRIPTION}}': escapeAttr(data.metaDescription),
     '{{META_KEYWORDS}}': escapeAttr(data.metaKeywords),
@@ -82,6 +84,7 @@ function buildPage(localeFile) {
   }
 
   const outPath = path.join(ROOT, data.outputFile);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, out, 'utf8');
   console.log(`[build] Generated ${data.outputFile} (${Buffer.byteLength(out, 'utf8').toLocaleString()} bytes)`);
 }
@@ -102,7 +105,7 @@ function buildSitemap() {
     <loc>${escapeAttr(SITE_URL)}</loc>
   </url>
   <url>
-    <loc>${escapeAttr(SITE_URL + 'en.html')}</loc>
+    <loc>${escapeAttr(SITE_URL + 'zh/')}</loc>
   </url>
   <url>
     <loc>${escapeAttr(SITE_URL + 'privacy.html')}</loc>

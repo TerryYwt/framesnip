@@ -6,8 +6,8 @@
 
 FrameSnip is a **zero-upload, single-page local web app (PWA)** that batch-extracts screenshots and deduplicated keyframes from MP4, MOV, and WebM videos directly inside your browser.
 
-- **繁體中文版（線上影片截圖／影片轉圖片）**: [`index.html`](./index.html)
-- **English Version (Video Frame Extractor / MP4 to PNG)**: [`en.html`](./en.html)
+- **English Version (Default)**: https://craftforgood.github.io/framesnip/
+- **繁體中文版（線上影片截圖／影片轉圖片）**: https://craftforgood.github.io/framesnip/zh/
 
 ---
 
@@ -58,7 +58,7 @@ Open `http://localhost:8000/` or `http://localhost:8000/en.html`.
   - To enable: in GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
 - **Cloudflare Pages / Netlify**: Simply connect the repo with no build command and output directory `/`; [`_headers`](./_headers) automatically applies `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, and full HTTP CSP (`frame-ancestors 'none'`).
 
-Live GitHub Pages URL: `https://craftforgood.github.io/framesnip/` (English: `https://craftforgood.github.io/framesnip/en.html`). To switch domains or enable anonymous GA4 events later, edit `SITE_URL` / `GA_MEASUREMENT_ID` in [`scripts/build.mjs`](./scripts/build.mjs) and run `node scripts/build.mjs`.
+Live GitHub Pages URL: `https://craftforgood.github.io/framesnip/` (Traditional Chinese: `https://craftforgood.github.io/framesnip/zh/`). To switch domains or enable anonymous GA4 events later, edit `SITE_URL` / `GA_MEASUREMENT_ID` in [`scripts/build.mjs`](./scripts/build.mjs) and run `node scripts/build.mjs`.
 
 ## License
 
