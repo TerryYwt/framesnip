@@ -28,15 +28,26 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify reproducible build (zero dependencies)
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code index.html en.html
+
       - name: Validate manifest.json and sitemap.xml
         run: |
           python3 - <<'PY'
           import json, xml.etree.ElementTree as ET
           manifest = json.load(open("manifest.json", encoding="utf-8"))
-          assert manifest["short_name"] == "FlowSnap"
+          assert manifest["short_name"] == "FrameSnip"
           assert manifest["start_url"] == "./index.html"
+          assert any(s.get("url") == "./en.html" for s in manifest.get("shortcuts", []))
+          sm = open("sitemap.xml", encoding="utf-8").read()
+          assert "YOUR-DOMAIN.example" not in sm
           ET.parse("sitemap.xml")
-          print("[PASS] manifest.json and sitemap.xml are valid")
+          robots = open("robots.txt", encoding="utf-8").read()
+          assert "Sitemap: https://" in robots
+          assert open("og-preview.png", "rb").read(8) == b"\x89PNG\r\n\x1a\n"
+          print("[PASS] manifest.json, sitemap.xml, robots.txt & og-preview.png are valid")
           PY
 
       - name: Security, Offline, SEO & JSON-LD checks
@@ -65,16 +76,17 @@ jobs:
               "http://www.w3.org/2000/svg",
               "http://www.sitemaps.org/schemas/sitemap/0.9",
           }
+          ALLOWED_SITE_PREFIX = "https://terryywt.github.io/flowsnap/"
 
           for fpath in sorted(Path(".").rglob("*")):
               if any(p in {".git", ".github"} for p in fpath.parts) or not fpath.is_file():
                   continue
-              if fpath.suffix.lower() not in {".html", ".js", ".json", ".css", ".xml", ".md"}:
+              if fpath.suffix.lower() not in {".html", ".js", ".mjs", ".json", ".css", ".xml", ".md"}:
                   continue
               txt = fpath.read_text(encoding="utf-8")
               for label, pat in SECRET_PATTERNS:
                   assert not pat.search(txt), f"Secret ({label}) detected in {fpath}"
-              if fpath.suffix.lower() in {".html", ".js"}:
+              if fpath.suffix.lower() in {".html", ".js", ".mjs"}:
                   for label, pat in DANGEROUS_SINKS:
                       for m in pat.finditer(txt):
                           ln = txt.count("\n", 0, m.start()) + 1
@@ -84,19 +96,23 @@ jobs:
           for fname in ("index.html", "en.html"):
               html = Path(fname).read_text(encoding="utf-8")
               urls = re.findall(r'https?://[^\s"\'<>\\)]+', html, re.I)
-              unexpected = [u for u in urls if u not in ALLOWED_URLS]
+              unexpected = [u for u in urls if u not in ALLOWED_URLS and not u.startswith(ALLOWED_SITE_PREFIX)]
               assert not unexpected, f"Unexpected external URLs in {fname}: {unexpected}"
               assert 'http-equiv="Content-Security-Policy"' in html, f"Missing CSP in {fname}"
               assert "connect-src 'none'" in html, f"CSP missing connect-src 'none' in {fname}"
               assert 'name="referrer" content="no-referrer"' in html, f"Missing no-referrer in {fname}"
-              assert 'hreflang="zh-Hant"' in html and 'hreflang="en"' in html, f"Missing hreflang in {fname}"
+              assert 'rel="canonical"' in html, f"Missing canonical in {fname}"
+              assert 'property="og:url"' in html, f"Missing og:url in {fname}"
+              assert 'property="og:image"' in html and 'name="twitter:image"' in html, f"Missing og:image/twitter:image in {fname}"
+              assert 'hreflang="zh-Hant"' in html and 'hreflang="en"' in html and 'hreflang="x-default"' in html, f"Missing hreflang in {fname}"
+              assert "FlowSnap" not in html, f"Leftover old brand FlowSnap in {fname}"
               ld_m = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
               assert ld_m, f"Missing JSON-LD in {fname}"
               ld = json.loads(ld_m.group(1))
               assert {x["@type"] for x in ld["@graph"]} == {"WebApplication", "HowTo", "FAQPage"}
               main_body = html.split("<script>\n(() => {")[0]
               assert len(re.findall(r"<h1\b", main_body)) == 1, f"Expected single <h1> in {fname}"
-              print(f"[PASS] {fname}: CSP, offline, SEO & JSON-LD OK")
+              print(f"[PASS] {fname}: CSP, offline, SEO, branding & JSON-LD OK")
 
           print("[PASS] Zero secrets, zero dangerous sinks across repo")
           PY

@@ -1,6 +1,19 @@
 # Changelog
 
-All notable changes to FlowSnap will be documented in this file.
+All notable changes to FrameSnip will be documented in this file.
+
+## [1.1.0] - 2026-12-25
+
+### Changed
+- **Rebranded to FrameSnip** across UI, metadata, PWA manifest, Service Worker cache (`framesnip-offline-v1`), and documentation.
+- **Zero-dependency bilingual build pipeline**: added `scripts/build.mjs` (pure Node built-ins), `src/template.html`, `src/i18n.zh-Hant.json`, and `src/i18n.en.json` with a single `SITE_URL` constant generating `index.html` and `en.html`.
+- **Upgraded SEO & social metadata**: tightened bilingual `<title>` and `<meta name="description">`, added absolute HTTPS `canonical`, `og:url`, `hreflang` (`zh-Hant`, `en`, `x-default`), `og:image` / `twitter:image`, updated `sitemap.xml`, and added `Sitemap:` to `robots.txt`.
+- **Updated `manifest.json`**: added English shortcut (`./en.html`) while keeping `start_url: "./index.html"`.
+- **Upgraded CI**: `.github/workflows/ci.yml` now verifies reproducible `node scripts/build.mjs` output and validates `og-preview.png`, `canonical`, `og:image`, and branding.
+
+### Added
+- **`og-preview.png` (1200×630)**: locally rendered social share card with zero external assets.
+- **No-upload Before/After comparison card**: lightweight static inline SVG right below the upload grid illustrating Fixed FPS duplicates vs Smart Dedupe clean frames.
 
 ## [1.0.0] - 2026-12-25
 

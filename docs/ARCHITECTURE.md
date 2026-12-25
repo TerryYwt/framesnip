@@ -1,6 +1,6 @@
-# FlowSnap Technical Architecture
+# FrameSnip Technical Architecture
 
-FlowSnap is intentionally built with **zero frameworks, zero external dependencies, and zero backend servers**. All code lives inside two self-contained HTML entry points (`index.html` and `en.html`) paired with lightweight PWA static assets.
+FrameSnip is intentionally built with **zero frameworks, zero external dependencies, and zero backend servers**. All code lives inside two self-contained HTML entry points (`index.html` and `en.html`) paired with lightweight PWA static assets.
 
 ---
 

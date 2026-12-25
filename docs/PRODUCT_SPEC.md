@@ -1,6 +1,6 @@
-# FlowSnap Product Specification (PRD)
+# FrameSnip Product Specification (PRD)
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Status:** Released  
 **Languages:** Traditional Chinese (`index.html`, `zh-Hant`) & English (`en.html`, `en`)
 
@@ -13,7 +13,7 @@ Extracting clean screenshots or keyframes from videos and screen recordings toda
 - **Fixed-interval tools** dump hundreds of duplicate static frames that require tedious manual cleanup.
 - **CLI/developer tools** (FFmpeg, Python + OpenCV) require installation and scripting knowledge.
 
-FlowSnap delivers a fast, zero-upload, zero-install, privacy-first browser app that batch-processes videos into clean, deduplicated images right on the user's device.
+FrameSnip delivers a fast, zero-upload, zero-install, privacy-first browser app that batch-processes videos into clean, deduplicated images right on the user's device.
 
 ## 2. Target Users & Core Use Cases
 
